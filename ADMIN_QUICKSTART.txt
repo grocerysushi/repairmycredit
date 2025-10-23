@@ -1,0 +1,182 @@
+================================================================================
+                    CREDITBOOST - ADMIN ACCESS SETUP
+================================================================================
+
+🔐 DEFAULT ADMIN CREDENTIALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Email:    admin@creditboost.com
+Password: Admin123!
+
+⚠️  CHANGE PASSWORD AFTER FIRST LOGIN!
+
+================================================================================
+
+📍 ACCESS POINTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Login Page:        http://localhost:3000/auth/login
+Admin Dashboard:   http://localhost:3000/admin
+User Dashboard:    http://localhost:3000/dashboard
+Supabase Project:  https://supabase.com/dashboard/project/kacqnscivqkursiwxvdr
+
+================================================================================
+
+🚀 3-STEP SETUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Setup Database
+----------------------
+1. Open Supabase SQL Editor
+2. Copy entire contents of: supabase/admin-setup.sql
+3. Paste and click "Run"
+4. Wait for "Success. No rows returned"
+
+STEP 2: Create Admin Account
+----------------------------
+1. Go to: http://localhost:3000/auth/signup
+2. Enter:
+   - Email: admin@creditboost.com
+   - Password: Admin123!
+3. Complete signup
+
+STEP 3: Grant Admin Privileges
+------------------------------
+1. Go back to Supabase SQL Editor
+2. Copy and run this SQL:
+
+   UPDATE profiles SET role = 'admin'
+   WHERE user_id = (
+       SELECT id FROM auth.users
+       WHERE email = 'admin@creditboost.com'
+   );
+
+   INSERT INTO admin_users (user_id, permissions)
+   VALUES (
+       (SELECT id FROM auth.users WHERE email = 'admin@creditboost.com'),
+       '{"all": true, "manage_users": true, "view_analytics": true}'::jsonb
+   );
+
+3. Click "Run"
+
+DONE! 🎉
+--------
+Login at: http://localhost:3000/auth/login
+Then go to: http://localhost:3000/admin
+
+================================================================================
+
+✨ ADMIN FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Dashboard (/admin)
+  ✓ System-wide statistics
+  ✓ User metrics
+  ✓ Dispute analytics
+  ✓ Recent activity
+  ✓ System status
+
+Users (/admin/users)
+  ✓ View all registered users
+  ✓ User profiles and data
+  ✓ Activity monitoring
+
+Disputes (/admin/disputes)
+  ✓ All user disputes
+  ✓ Status tracking
+  ✓ Resolution rates
+
+Analytics (/admin/analytics)
+  ✓ Detailed metrics
+  ✓ Growth statistics
+  ✓ Success rates
+
+================================================================================
+
+📋 QUICK COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check if user is admin:
+  SELECT u.email, p.role
+  FROM auth.users u
+  JOIN profiles p ON u.id = p.user_id
+  WHERE u.email = 'admin@creditboost.com';
+
+List all admins:
+  SELECT u.email, p.role, a.permissions
+  FROM auth.users u
+  JOIN profiles p ON u.id = p.user_id
+  JOIN admin_users a ON u.id = a.user_id
+  WHERE p.role = 'admin';
+
+Revoke admin access:
+  UPDATE profiles SET role = 'user'
+  WHERE user_id = (SELECT id FROM auth.users WHERE email = 'EMAIL');
+
+================================================================================
+
+🔒 SECURITY CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before Production:
+  [ ] Change default password
+  [ ] Use strong, unique password (12+ characters)
+  [ ] Enable 2FA on Supabase account
+  [ ] Create production-specific admin account
+  [ ] Review admin permissions
+  [ ] Monitor access logs
+  [ ] Secure credential storage
+  [ ] Don't commit CREDENTIALS.md to git
+
+================================================================================
+
+❓ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Can't access /admin?
+  → Run admin-setup.sql in Supabase
+  → Verify role = 'admin' in profiles table
+  → Log out and back in
+  → Check browser console for errors
+
+"Access Denied" error?
+  → Make sure admin privileges SQL was run
+  → Verify user_id matches in both queries
+  → Check email spelling is exact
+
+Admin dashboard is blank?
+  → Check if admin pages exist in /app/admin
+  → Restart dev server: npm run dev
+  → Check browser console for errors
+
+================================================================================
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CREDENTIALS.md       - Login credentials and quick reference
+ADMIN_SETUP.md       - Detailed admin setup guide
+SETUP_GUIDE.md       - Full application setup
+README.md            - Complete project documentation
+QUICKSTART.md        - 5-minute app setup guide
+
+================================================================================
+
+🎯 NEXT STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Complete the 3-step setup above
+2. Login with admin credentials
+3. Access /admin dashboard
+4. Change your password in settings
+5. Explore admin features
+6. Create test users to see admin capabilities
+7. Review security checklist before production
+
+================================================================================
+
+For detailed instructions, see ADMIN_SETUP.md
+
+Happy administrating! 🚀
+
+================================================================================
